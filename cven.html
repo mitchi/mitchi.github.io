@@ -29,6 +29,9 @@
         ul {
             padding-left: 20px;
         }
+        li {
+            margin-bottom: 8px;
+        }
         .contact-info {
             text-align: center;
             margin-bottom: 20px;
@@ -56,11 +59,28 @@
         .publication {
             margin-bottom: 15px;
         }
+        @media print {
+            body {
+                max-width: none;
+                padding: 0;
+                font-size: 11pt;
+            }
+            h1 {
+                margin-top: 0;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+            li, .section, .publication {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
-        <h1>Edmond La Chance, Ph.D</h1>
+        <h1>Edmond La Chance, Ph.D.</h1>
         <div class="contact-info">
             <p>
                 <a href="https://edmondlachance.com">edmondlachance.com</a> |
@@ -73,116 +93,45 @@
 
     <main>
         <section class="summary">
-            <p>Experienced Software Developer and Data Engineer with a Ph.D. in Software Verification & Cluster Computing. Currently building data products for Intelcom with dbt, Snowflake, Airflow, and Azure Cloud. Skilled in distributed systems, big data processing, and full-stack development.</p>
+            <p>Senior Software developer and data engineer with a Ph.D. in software verification and cluster computing. Currently building data products for Intelcom with dbt, Snowflake and Airflow. Strong background in distributed systems, big data processing, and full-stack development.</p>
         </section>
 
         <section class="section">
-            <h2>Work History</h2>
+            <h2>Professional Experience</h2>
             <ul>
                 <li>
-                    <span class="job-title">Data Engineer at Intelcom</span><br>
+                    <span class="job-title">Senior Data Engineer at Intelcom</span><br>
                     <span class="date">November 2025 – Present</span>
                     <ul>
-                        <li>Design analytics models in dbt to serve parcel-operations stakeholders with curated Snowflake datasets.</li>
-                        <li>Build and operate Azure-based ingestion pipelines that capture telemetry from fulfillment systems into Snowflake.</li>
+                        <li>Data Pipelines with dbt, Snowflake and Airflow. Data Modeling with Medallion Architecture. 
+                            Custom CI/CD workflows with Github actions.</li>
                     </ul>
                 </li>
                 <li>
                     <span class="job-title">Data Engineer at Yoppworks (contract for Bell Canada)</span><br>
                     <span class="date">January 2022 – February 2025</span>
                     <ul>
-                        <li>Led data pipeline migration from on-premise Hadoop (Cloudera) to Google Cloud Platform for Bell Canada, processing terabytes of telecom data daily.</li>
-                        <li>Created a testable and cost effective data enrichment solution for Cloud Functions and Dataflow.</li>
-                        <li>Maintained and improved distributed data workflows using Apache Spark, Hive, Impala, Oozie, and Hadoop.</li>
-                        <li>Optimized ETL and ingestion tasks with bash, Python, awk, and sed, significantly improving pipeline efficiency.</li>
+                        <li>Data pipeline migration from on-premises Hadoop (Cloudera) to Google Cloud Platform for Bell Canada, processing terabytes of telecom data daily.</li>
+                        <li>Data pipelines using Apache Spark, Hive, Impala, Oozie, and Hadoop.</li>
                         <li>Supported observability and debugging through automation and scripting across large-scale distributed jobs.</li>
-                        <li>Worked on internal demo "ProjectX" for Canada Post, a delivery notification service. Built a Scala backend (http4s, cats, doobie) deployed on Kubernetes.</li>
-                        <li>Front-end work on the Dokn delivery app using React Native. </li>
+                        <li>Built a Scala backend (http4s, cats, doobie) deployed on Kubernetes for a Canada Post project.</li>
+                        <li>React Native development for the Dokn delivery app frontend.</li>
                     </ul>
                 </li>
                 <li>
                     <span class="job-title">Software Engineer at Timesphere</span><br>
                     <span class="date">August 2021 – December 2021</span>
                     <ul>
-                        <li>Full-Stack Engineer for Timesphere Application, used by SAQ (Société des alcools du Québec) for employee schedule management.</li>
-                        <li>Developed new features and fixed bugs in the Java Spring Framework backend.</li>
-                        <li>Ported existing features to the new React/Redux-toolkit frontend, improving user experience and application performance.</li>
+                        <li>Worked as a full-stack engineer on the Timesphere application, used by SAQ (Société des alcools du Québec) for employee schedule management.</li>
                     </ul>
                 </li>
                 <li>
                     <span class="job-title">Lecturer, Université du Québec à Chicoutimi</span><br>
-                    <span class="date">2015-2021</span>
+                    <span class="date">2015 – 2021</span>
                     <ul>
-                        <li>Taught 8INF803 (Distributed Databases): Covered distributed databases, crawling, and distributed data processing.</li>
-                        <li>Taught 8GIF128 (Web programming): Modern web development, WebSockets.</li>
+                        <li>Taught 8INF803 (Distributed Databases), covering distributed databases, crawling, and distributed data processing.</li>
+                        <li>Taught 8GIF128 (Web Programming), covering modern web development and WebSockets.</li>
                     </ul>
-                </li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2>Education</h2>
-            <ul>
-                <li>
-                    <span class="job-title">Ph.D in Software Verification & Cluster Computing</span><br>
-                    <span class="date">2013-2021</span><br>
-                    Université du Québec à Chicoutimi<br>
-                    Thesis: Extended Combinatorial Testing using Graph Algorithms and Apache Spark
-                </li>
-                <li>
-                    <span class="job-title">M.S</span><br>
-                    <span class="date">2011-2013</span><br>
-                    Université du Québec à Chicoutimi<br>
-                    Thesis: Algorithms for the minimum spanning tree problem
-                </li>
-                <li>
-                    <span class="job-title">B.S</span><br>
-                    <span class="date">2008-2011</span><br>
-                    Université du Québec à Chicoutimi
-                </li>
-            </ul>
-        </section>
-
-          <!-- Add the new Publications section here, after the Education section -->
-    <section class="section">
-        <h2>Publications</h2>
-        <div class="publication">
-            <p><strong>Journal Article:</strong> La Chance, Edmond, and Sylvain Hallé. "An investigation of distributed computing for combinatorial testing." <em>Software Testing, Verification and Reliability</em> 33, no. 4 (2023): e1842.</p>
-        </div>
-        <div class="publication">
-            <p><strong>Ph.D. Thesis:</strong> La Chance, Edmond. "Extended combinatorial testing using graph algorithms and Apache Spark." Ph.D. dissertation, Université du Québec à Chicoutimi, 2021.</p>
-        </div>
-        <div class="publication">
-            <p><strong>Conference Paper:</strong> Hallé, S., La Chance, E., Gaboury, S. "Graph Methods for Generating Test Cases with Universal and Existential Constraints." In <em>Testing Software and Systems. ICTSS 2015</em>. Lecture Notes in Computer Science, vol 9447. Springer, Cham, 2015.</p>
-        </div>
-    </section>
-
-        <section class="section">
-            <h2>Projects</h2>
-            <ul>
-                <li>
-                    <span class="job-title">TSPARK – A distributed combinatorial test generator</span><br>
-                    Open-source project developed for Ph.D. thesis. Written in Scala and Apache Spark. Implements the novel graph-based test generation algorithms described in my thesis.
-                </li>
-                <li>
-                    <span class="job-title">CTL Model Checker</span><br>
-                    Implements the CTL labeling algorithm for model checkers in C++.
-                </li>
-                <li>
-                    <span class="job-title">Cerberus Spells</span><br>
-                    Website for <a href="https://edmondlachance.com/cerberus-spells/">Cerberus RPG spells</a>. Publishing system for D&D spells. Built using React, MUI, Node, pandoc, LaTeX.
-                </li>
-                <li>
-                    <span class="job-title">Cerberus Bot</span><br>
-                    Discord bot for D&D combat written in Javascript.
-                </li>
-                <li>
-                    <span class="job-title">Morphopoetic.com</span><br>
-                    Website that hosts hundred of essays of Michaël La Chance, generated using a custom static website generator.
-                </li>
-                <li>
-                    <span class="job-title">ASM FORUM</span><br>
-                    High School project. Discussion forum implemented in x86 assembly language, CGI processes, and SQLite.
                 </li>
             </ul>
         </section>
@@ -191,7 +140,7 @@
             <h2>Skills</h2>
             <div class="skills-category">Programming Languages:</div>
             <ul>
-                <li>Scala, Java, C/C++, Python, JavaScript, TypeScript, x86 assembly</li>
+                <li>Python, Scala, Java, JavaScript, TypeScript, C/C++, x86 assembly</li>
             </ul>
             <div class="skills-category">Frameworks and Libraries:</div>
             <ul>
@@ -199,30 +148,74 @@
             </ul>
             <div class="skills-category">Cloud and Big Data Technologies:</div>
             <ul>
-                <li>Azure Cloud, Google Cloud, Snowflake, Databricks, BigQuery, Hadoop, Hive, Impala, Oozie, Airflow</li>
+                <li>Azure Cloud, Amazon Cloud, Google Cloud, Snowflake, BigQuery, Hadoop, Hive, Impala, Oozie, Airflow</li>
             </ul>
             <div class="skills-category">Databases:</div>
             <ul>
-                <li>SQL, Snowflake, SQLite, Postgres, MongoDB</li>
+                <li>SQL, Snowflake, SQLite, PostgreSQL, MongoDB</li>
             </ul>
-            <div class="skills-category">DevOps and Version Control:</div>
+            <div class="skills-category">DevOps and Tools:</div>
             <ul>
-                <li>GitLab CI/CD, Docker, Git, GitHub</li>
-            </ul>
-            <div class="skills-category">Other Technologies:</div>
-            <ul>
-                <li>UNIX Shell Scripts, awk, sed, grep, HTML, CSS, LaTeX, Pandoc, JIRA, Slurm</li>
+                <li>GitLab CI/CD, Docker, Git, GitHub, Unix shell scripting, awk, sed, LaTeX, Pandoc, Jira, Slurm</li>
             </ul>
         </section>
 
         <section class="section">
-            <h2>Certifications</h2>
+            <h2>Selected Projects</h2>
             <ul>
                 <li>
-                    <span class="job-title">LightBend Certified Reactive Architect</span><br>
-                    <span class="date">Issued Jan 2022, Expires Jan 2025</span>
+                    <span class="job-title">TSPARK – Distributed combinatorial test generator</span><br>
+                    Open-source project developed for my Ph.D. thesis. Written in Scala and Apache Spark. Implements graph-based test generation algorithms described in my thesis.
+                </li>
+                <li>
+                    <span class="job-title">Morphopoetic.com</span><br>
+                    Static website generator and publication pipeline for hundreds of essays by Michaël La Chance.
+                </li>
+                <li>
+                    <span class="job-title">Cerberus Spells</span><br>
+                    Publishing system and website for <a href="https://edmondlachance.com/cerberus-spells/">Cerberus RPG spells</a>, built with React, MUI, Node, Pandoc, and LaTeX.
+                </li>
+                <li>
+                    <span class="job-title">CTL Model Checker</span><br>
+                    C++ implementation of the CTL labeling algorithm for model checkers.
                 </li>
             </ul>
+        </section>
+
+        <section class="section">
+            <h2>Education</h2>
+            <ul>
+                <li>
+                    <span class="job-title">Ph.D. in Software Verification and Cluster Computing</span><br>
+                    <span class="date">2013 – 2021</span><br>
+                    Université du Québec à Chicoutimi<br>
+                    Thesis: Extended Combinatorial Testing using Graph Algorithms and Apache Spark
+                </li>
+                <li>
+                    <span class="job-title">M.S.</span><br>
+                    <span class="date">2011 – 2013</span><br>
+                    Université du Québec à Chicoutimi<br>
+                    Thesis: Algorithms for the minimum spanning tree problem
+                </li>
+                <li>
+                    <span class="job-title">B.S.</span><br>
+                    <span class="date">2008 – 2011</span><br>
+                    Université du Québec à Chicoutimi
+                </li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Selected Publications</h2>
+            <div class="publication">
+                <p><strong>Journal Article:</strong> La Chance, Edmond, and Sylvain Hallé. "An investigation of distributed computing for combinatorial testing." <em>Software Testing, Verification and Reliability</em> 33, no. 4 (2023): e1842.</p>
+            </div>
+            <div class="publication">
+                <p><strong>Ph.D. Thesis:</strong> La Chance, Edmond. "Extended combinatorial testing using graph algorithms and Apache Spark." Ph.D. dissertation, Université du Québec à Chicoutimi, 2021.</p>
+            </div>
+            <div class="publication">
+                <p><strong>Conference Paper:</strong> Hallé, S., La Chance, E., Gaboury, S. "Graph Methods for Generating Test Cases with Universal and Existential Constraints." In <em>Testing Software and Systems. ICTSS 2015</em>. Lecture Notes in Computer Science, vol 9447. Springer, Cham, 2015.</p>
+            </div>
         </section>
 
     </main>
