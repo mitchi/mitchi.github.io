@@ -1,217 +1,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edmond La Chance - CV</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        h1, h2 {
-            color: #2c3e50;
-        }
-        h1 {
-            text-align: center;
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 10px;
-        }
-        h2 {
-            margin-top: 20px;
-            border-bottom: 1px solid #bdc3c7;
-            padding-bottom: 5px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .contact-info {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .section {
-            margin-bottom: 30px;
-        }
-        .job-title {
-            font-weight: bold;
-        }
-        .date {
-            font-style: italic;
-            color: #7f8c8d;
-        }
-        .summary {
-            text-align: center;
-            margin-bottom: 30px;
-            font-style: italic;
-        }
-        .skills-category {
-            font-weight: bold;
-            margin-top: 10px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edmond La Chance - CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2433;
+    --text: #3a4150;
+    --muted: #6b7280;
+    --line: #e3e6ec;
+    --accent: #1f5f8b;
+    --accent-soft: #eaf2f8;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { background: #f1f3f6; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .page {
+    max-width: 210mm;
+    margin: 24px auto;
+    background: var(--paper);
+    box-shadow: 0 2px 18px rgba(20, 30, 50, .08);
+  }
+  a { color: var(--accent); text-decoration: none; }
 
-        .publication {
-            margin-bottom: 15px;
-        }
-        @media print {
-            body {
-                max-width: none;
-                padding: 0;
-                font-size: 11pt;
-            }
-            h1 {
-                margin-top: 0;
-            }
-            h2 {
-                page-break-after: avoid;
-            }
-            li, .section, .publication {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+  /* En-tête */
+  header {
+    padding: 15mm 15mm 9mm;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10mm;
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 27pt;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+  h1 .degree { color: var(--accent); font-weight: 500; }
+  .role {
+    margin: 6px 0 0;
+    font-size: 11pt;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    font-size: 9pt;
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .contact a { color: var(--text); }
+  .contact a::after {
+    content: "";
+    display: inline-block;
+    width: 5px; height: 5px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+  }
+
+  /* Corps en deux colonnes */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 58mm;
+    gap: 0 9mm;
+    padding: 8mm 15mm 14mm;
+  }
+  aside {
+    padding-left: 2mm;
+  }
+  h2 {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  main h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  section { margin-bottom: 8mm; }
+  section:last-child { margin-bottom: 0; }
+
+  .summary {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 8mm;
+  }
+
+  /* Expérience : une ligne de temps */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .job {
+    position: relative;
+    padding: 0 0 6mm 16px;
+    border-left: 1.5px solid var(--line);
+    margin-left: 4px;
+  }
+  .job:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -6px; top: 4px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+  .job:first-child::before { background: var(--accent); }
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .job h3 {
+    margin: 0;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .job h3 span { font-weight: 400; color: var(--muted); }
+  .date {
+    font-size: 8.5pt;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .job ul { margin: 5px 0 0; padding-left: 14px; }
+  .job li { margin-bottom: 3px; }
+  .job li::marker { color: var(--accent); }
+  .client { font-weight: 600; color: var(--ink); }
+
+  /* Projets */
+  .projects { display: grid; gap: 4mm; }
+  .project h3 {
+    margin: 0 0 2px;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .project p { margin: 0; }
+
+  /* Publications */
+  .pub { margin: 0 0 3.5mm; padding-left: 12px; border-left: 2px solid var(--accent-soft); }
+  .pub:last-child { margin-bottom: 0; }
+  .pub .kind {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pub em { color: var(--ink); }
+
+  /* Colonne de droite */
+  .skill-group { margin-bottom: 4.5mm; }
+  .skill-group h4 {
+    margin: 0 0 5px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .tags li {
+    font-size: 8pt;
+    line-height: 1.3;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: #1c4a6b;
+  }
+  .degree-item { margin-bottom: 4.5mm; }
+  .degree-item h3 {
+    margin: 0;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .degree-item p { margin: 2px 0 0; font-size: 8.5pt; }
+  .degree-item .thesis { color: var(--muted); font-style: italic; }
+
+  @page { size: A4; margin: 14mm 0 12mm; }
+  @page :first { margin-top: 0; }
+  @media print {
+    html { background: none; }
+    .page { margin: 0; max-width: none; box-shadow: none; }
+    .job, .project, .pub, .skill-group, .degree-item { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+  @media (max-width: 720px) {
+    .page { margin: 0; }
+    header { flex-direction: column; align-items: flex-start; padding: 24px 16px 16px; }
+    .contact { text-align: left; }
+    .body { grid-template-columns: 1fr; padding: 20px 16px; }
+    aside { padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .job-head { flex-direction: column; gap: 0; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Edmond La Chance, Ph.D.</h1>
-        <div class="contact-info">
-            <p>
-                <a href="https://edmondlachance.com">edmondlachance.com</a> |
-                <a href="https://github.com/mitchi">github.com/mitchi</a> |
-                <a href="mailto:edmond.lachance@gmail.com">edmond.lachance@gmail.com</a> |
-                <a href="https://www.linkedin.com/in/edmond-la-chance">LinkedIn</a>
-            </p>
-        </div>
-    </header>
+<div class="page">
+  <header>
+    <div>
+      <h1>Edmond La Chance<span class="degree">, Ph.D.</span></h1>
+      <p class="role">Senior Data Engineer · Software Developer</p>
+    </div>
+    <ul class="contact">
+      <li><a href="https://edmondlachance.com">edmondlachance.com</a></li>
+      <li><a href="https://github.com/mitchi">github.com/mitchi</a></li>
+      <li><a href="mailto:edmond.lachance@gmail.com">edmond.lachance@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/edmond-la-chance">linkedin.com/in/edmond-la-chance</a></li>
+    </ul>
+  </header>
 
+  <div class="body">
     <main>
-        <section class="summary">
-            <p>Senior Software developer and data engineer with a Ph.D. in software verification and cluster computing. Currently building data products for Intelcom with dbt, Snowflake and Airflow. Strong background in distributed systems, big data processing, and full-stack development.</p>
-        </section>
+      <p class="summary">Senior software developer and data engineer with a Ph.D. in software verification and cluster computing. Currently building data products for Intelcom with dbt, Snowflake and Airflow. Strong background in distributed systems, big data processing, and full-stack development.</p>
 
-        <section class="section">
-            <h2>Professional Experience</h2>
-            <ul>
-                <li>
-                    <span class="job-title">Senior Data Engineer at Intelcom</span><br>
-                    <span class="date">November 2025 – Present</span>
-                    <ul>
-                        <li>Data Pipelines with dbt, Snowflake and Airflow. Data Modeling with Medallion Architecture. 
-                            Custom CI/CD workflows with Github actions.</li>
-                    </ul>
-                </li>
-                <li>
-                    <span class="job-title">Senior Consultant at Improving</span><br>
-                    <span class="date">January 2022 – February 2025</span>
-                    <ul>
-                        <li><strong>Bell Canada (2.5 years):</strong> maintained the Hadoop pipelines of the on-premises cluster (Scala, Apache Spark, Hive, Impala, Oozie, Python, shell scripts).</li>
-                        <li><strong>Bell Canada:</strong> migrated these Hadoop pipelines to Google Cloud, working with the whole Google Cloud stack: Cloud Functions, BigQuery, Dataflow, Cloud VMs. Extensive GitLab CI/CD.</li>
-                        <li><strong>Canada Post (6 months):</strong> mostly backend functional programming in Scala.</li>
-                    </ul>
-                </li>
-                <li>
-                    <span class="job-title">Software Engineer at Timesphere</span><br>
-                    <span class="date">August 2021 – December 2021</span>
-                    <ul>
-                        <li>Worked as a full-stack engineer on the Timesphere application, used by SAQ (Société des alcools du Québec) for employee schedule management.</li>
-                    </ul>
-                </li>
-                <li>
-                    <span class="job-title">Lecturer, Université du Québec à Chicoutimi</span><br>
-                    <span class="date">2015 – 2021</span>
-                    <ul>
-                        <li>Taught 8INF803 (Distributed Databases), covering distributed databases, crawling, and distributed data processing.</li>
-                        <li>Taught 8GIF128 (Web Programming), covering modern web development and WebSockets.</li>
-                    </ul>
-                </li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2>Skills</h2>
-            <div class="skills-category">Programming Languages:</div>
-            <ul>
-                <li>Python, Scala, Java, JavaScript, TypeScript, C/C++, x86 assembly</li>
-            </ul>
-            <div class="skills-category">Frameworks and Libraries:</div>
-            <ul>
-                <li>dbt, Apache Spark, Spring Boot, React, Redux Toolkit, React Native, Socket.io</li>
-            </ul>
-            <div class="skills-category">Cloud and Big Data Technologies:</div>
-            <ul>
-                <li>Azure Cloud, Amazon Cloud, Google Cloud, Snowflake, BigQuery, Hadoop, Hive, Impala, Oozie, Airflow</li>
-            </ul>
-            <div class="skills-category">Databases:</div>
-            <ul>
-                <li>SQL, Snowflake, SQLite, PostgreSQL, MongoDB</li>
-            </ul>
-            <div class="skills-category">DevOps and Tools:</div>
-            <ul>
-                <li>GitLab CI/CD, Docker, Git, GitHub, Unix shell scripting, awk, sed, LaTeX, Pandoc, Jira, Slurm</li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2>Selected Projects</h2>
-            <ul>
-                <li>
-                    <span class="job-title">TSPARK – Distributed combinatorial test generator</span><br>
-                    Open-source project developed for my Ph.D. thesis. Written in Scala and Apache Spark. Implements graph-based test generation algorithms described in my thesis.
-                </li>
-                <li>
-                    <span class="job-title">CerberusRPG</span><br>
-                    A complete tabletop role-playing game system — rules, classes, hundreds of spells, feats, items and creatures — and its website, <a href="https://cerberusrpg.com/">cerberusrpg.com</a>, built with Astro, React and TypeScript.
-                </li>
-                <li>
-                    <span class="job-title">CTL Model Checker</span><br>
-                    C++ implementation of the CTL labeling algorithm for model checkers.
-                </li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2>Education</h2>
-            <ul>
-                <li>
-                    <span class="job-title">Ph.D. in Software Verification and Cluster Computing</span><br>
-                    <span class="date">2013 – 2021</span><br>
-                    Université du Québec à Chicoutimi<br>
-                    Thesis: Extended Combinatorial Testing using Graph Algorithms and Apache Spark
-                </li>
-                <li>
-                    <span class="job-title">M.S.</span><br>
-                    <span class="date">2011 – 2013</span><br>
-                    Université du Québec à Chicoutimi<br>
-                    Thesis: Algorithms for the minimum spanning tree problem
-                </li>
-                <li>
-                    <span class="job-title">B.S.</span><br>
-                    <span class="date">2008 – 2011</span><br>
-                    Université du Québec à Chicoutimi
-                </li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2>Selected Publications</h2>
-            <div class="publication">
-                <p><strong>Journal Article:</strong> La Chance, Edmond, and Sylvain Hallé. "An investigation of distributed computing for combinatorial testing." <em>Software Testing, Verification and Reliability</em> 33, no. 4 (2023): e1842.</p>
+      <section>
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li class="job">
+            <div class="job-head">
+              <h3>Senior Data Engineer <span>· Intelcom</span></h3>
+              <span class="date">Nov 2025 – Present</span>
             </div>
-            <div class="publication">
-                <p><strong>Ph.D. Thesis:</strong> La Chance, Edmond. "Extended combinatorial testing using graph algorithms and Apache Spark." Ph.D. dissertation, Université du Québec à Chicoutimi, 2021.</p>
+            <ul>
+              <li>Data pipelines with dbt, Snowflake and Airflow. Data modeling with Medallion Architecture.</li>
+              <li>Custom CI/CD workflows with GitHub Actions.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <h3>Senior Consultant <span>· Improving</span></h3>
+              <span class="date">Jan 2022 – Feb 2025</span>
             </div>
-            <div class="publication">
-                <p><strong>Conference Paper:</strong> Hallé, S., La Chance, E., Gaboury, S. "Graph Methods for Generating Test Cases with Universal and Existential Constraints." In <em>Testing Software and Systems. ICTSS 2015</em>. Lecture Notes in Computer Science, vol 9447. Springer, Cham, 2015.</p>
+            <ul>
+              <li><span class="client">Bell Canada (2.5 years):</span> maintained the Hadoop pipelines of the on-premises cluster (Scala, Apache Spark, Hive, Impala, Oozie, Python, shell scripts).</li>
+              <li><span class="client">Bell Canada:</span> migrated these Hadoop pipelines to Google Cloud, working with the whole Google Cloud stack: Cloud Functions, BigQuery, Dataflow, Cloud VMs. Extensive GitLab CI/CD.</li>
+              <li><span class="client">Canada Post (6 months):</span> mostly backend functional programming in Scala.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <h3>Software Engineer <span>· Timesphere</span></h3>
+              <span class="date">Aug 2021 – Dec 2021</span>
             </div>
-        </section>
+            <ul>
+              <li>Full-stack engineer on the Timesphere application, used by the SAQ (Société des alcools du Québec) for employee schedule management.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <div class="job-head">
+              <h3>Lecturer <span>· Université du Québec à Chicoutimi</span></h3>
+              <span class="date">2015 – 2021</span>
+            </div>
+            <ul>
+              <li>8INF803 Distributed Databases: distributed databases, crawling, and distributed data processing.</li>
+              <li>8GIF128 Web Programming: modern web development and WebSockets.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
 
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="projects">
+          <div class="project">
+            <h3>TSPARK — distributed combinatorial test generator</h3>
+            <p>Open-source project developed for my Ph.D. thesis. Written in Scala and Apache Spark. Implements the graph-based test generation algorithms described in my thesis.</p>
+          </div>
+          <div class="project">
+            <h3>CerberusRPG</h3>
+            <p>A complete tabletop role-playing game system — rules, classes, hundreds of spells, feats, items and creatures — and its website, <a href="https://cerberusrpg.com/">cerberusrpg.com</a>, built with Astro, React and TypeScript.</p>
+          </div>
+          <div class="project">
+            <h3>CTL Model Checker</h3>
+            <p>C++ implementation of the CTL labeling algorithm for model checkers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Publications</h2>
+        <p class="pub"><span class="kind">Journal article</span>La Chance, E., and Hallé, S. “An investigation of distributed computing for combinatorial testing.” <em>Software Testing, Verification and Reliability</em> 33, no. 4 (2023): e1842.</p>
+        <p class="pub"><span class="kind">Ph.D. thesis</span>La Chance, E. “Extended combinatorial testing using graph algorithms and Apache Spark.” Université du Québec à Chicoutimi, 2021.</p>
+        <p class="pub"><span class="kind">Conference paper</span>Hallé, S., La Chance, E., Gaboury, S. “Graph Methods for Generating Test Cases with Universal and Existential Constraints.” <em>Testing Software and Systems, ICTSS 2015</em>. LNCS vol. 9447, Springer, 2015.</p>
+      </section>
     </main>
+
+    <aside>
+      <section>
+        <h2>Skills</h2>
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <ul class="tags"><li>Python</li><li>Scala</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C/C++</li><li>x86 assembly</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Frameworks &amp; libraries</h4>
+          <ul class="tags"><li>dbt</li><li>Apache Spark</li><li>Spring Boot</li><li>React</li><li>Redux Toolkit</li><li>React Native</li><li>Socket.io</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Cloud &amp; big data</h4>
+          <ul class="tags"><li>Google Cloud</li><li>Azure</li><li>AWS</li><li>Snowflake</li><li>BigQuery</li><li>Hadoop</li><li>Hive</li><li>Impala</li><li>Oozie</li><li>Airflow</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Databases</h4>
+          <ul class="tags"><li>SQL</li><li>Snowflake</li><li>PostgreSQL</li><li>SQLite</li><li>MongoDB</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>DevOps &amp; tools</h4>
+          <ul class="tags"><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Docker</li><li>Git</li><li>Unix shell</li><li>awk</li><li>sed</li><li>LaTeX</li><li>Pandoc</li><li>Jira</li><li>Slurm</li></ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="degree-item">
+          <h3>Ph.D., Software Verification and Cluster Computing</h3>
+          <p class="date">2013 – 2021 · UQAC</p>
+          <p class="thesis">Extended Combinatorial Testing using Graph Algorithms and Apache Spark</p>
+        </div>
+        <div class="degree-item">
+          <h3>M.S.</h3>
+          <p class="date">2011 – 2013 · UQAC</p>
+          <p class="thesis">Algorithms for the minimum spanning tree problem</p>
+        </div>
+        <div class="degree-item">
+          <h3>B.S.</h3>
+          <p class="date">2008 – 2011 · UQAC</p>
+        </div>
+        <p class="date">UQAC: Université du Québec à Chicoutimi</p>
+      </section>
+    </aside>
+  </div>
+</div>
 </body>
 </html>
