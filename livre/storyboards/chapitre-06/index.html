@@ -33,15 +33,16 @@
 </header>
 <h1 id="storyboard-chapitre-6-première-classe">Storyboard — Chapitre 6 :
 Première classe</h1>
-<p>Découpage et prompts : Claude. Images : GPT 6 Luna, en peinture, un
-plan par appel, avec en référence une image par personnage
-(<code>personnages/references/</code>). Troisième version : les seize
-plans de la classe sont peints à partir d’une maquette Blender de la
-salle (<code>lieux/salle-de-classe/</code>), où la caméra, la lumière et
-la place de chacun sont fixées avant la peinture
-(<code>variantes/blender/</code>). L’escalier, le laboratoire et la
-chambre viennent des versions précédentes, qui sont dans
-<code>variantes/v1/</code> et <code>variantes/v2/</code>.</p>
+<p>Découpage et prompts : Claude. Images : GPT 6 Luna et l’API d’images
+d’OpenAI, en peinture, un plan par appel, avec en référence une image
+par personnage (<code>personnages/references/</code>). Troisième version
+: la classe (plans 1 à 16) et le laboratoire (18 à 27) sont peints à
+partir de maquettes Blender (<code>lieux/</code>), où la caméra, la
+lumière et la place de chacun sont fixées avant la peinture
+(<code>variantes/blender/</code>). La structure du laboratoire est de
+GPT 6.2 Astra. L’escalier et la chambre viennent des versions
+précédentes, rangées dans <code>variantes/v1/</code> et
+<code>variantes/v2/</code>.</p>
 <h2 id="plan-1-première-classe">Plan 1 — Première classe</h2>
 <figure>
 <img src="plan-01.jpg" alt="Plan 1" />
@@ -254,10 +255,9 @@ laboratoire »</p>
 <img src="plan-18.jpg" alt="Plan 18" />
 <figcaption aria-hidden="true">Plan 18</figcaption>
 </figure>
-<p><em>(image de Muse Image : le quota de Luna était épuisé)</em></p>
-<p><strong>Cadrage :</strong> Plan d’ensemble.<br />
-<strong>Action :</strong> La classe entre ; Perennus et Marcin se
-saluent devant la grande baie vitrée.<br />
+<p><strong>Cadrage :</strong> Plan d’ensemble, depuis les portes.<br />
+<strong>Action :</strong> La classe de dos découvre la pièce ; Perennus
+et Marcin se serrent la main devant la baie.<br />
 <strong>Son :</strong> Marcin : « Bienvenue, futurs mages de Cerberus !
 »<br />
 <strong>Dans le texte :</strong> « Ils arrivèrent devant les grandes
@@ -267,10 +267,9 @@ portes du laboratoire. »</p>
 <img src="plan-19.jpg" alt="Plan 19" />
 <figcaption aria-hidden="true">Plan 19</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen, la table au premier
-plan.<br />
-<strong>Action :</strong> Marcin, d’un ton professoral, présente les
-bocaux de vers colorés.<br />
+<p><strong>Cadrage :</strong> Plan moyen, de face.<br />
+<strong>Action :</strong> Marcin penché derrière les cinq bocaux ;
+Gyllyn, Frolix, Glandir et Ivana se pressent autour.<br />
 <strong>Son :</strong> Marcin : « Maintenant, approchez, et choisissez
 votre verchoix. »<br />
 <strong>Dans le texte :</strong> « Les étudiants, le cœur battant,
@@ -280,9 +279,9 @@ s’approchèrent de la table »</p>
 <img src="plan-20.jpg" alt="Plan 20" />
 <figcaption aria-hidden="true">Plan 20</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan rapproché.<br />
-<strong>Action :</strong> Marcin fait léviter le ver bleu fluorescent
-hors du bocal, vers la bouche de Frolix.<br />
+<p><strong>Cadrage :</strong> Plan rapproché, de profil.<br />
+<strong>Action :</strong> Le ver bleu flotte de la main de Marcin vers
+la bouche de Frolix ; son bocal est vide.<br />
 <strong>Son :</strong> Marcin : « Ouvrez votre bouche. Vous allez avaler
 ce ver. »<br />
 <strong>Dans le texte :</strong> « Frolix avança timidement et désigna
@@ -292,9 +291,9 @@ le plus petit ver »</p>
 <img src="plan-21.jpg" alt="Plan 21" />
 <figcaption aria-hidden="true">Plan 21</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen, plongée.<br />
-<strong>Action :</strong> Frolix au sol se contorsionne en silence, des
-larmes sur le visage ; les camarades horrifiés.<br />
+<p><strong>Cadrage :</strong> Plongée.<br />
+<strong>Action :</strong> Frolix recroquevillé au sol ; Gyllyn, Jeanne
+et Vidock horrifiés ; Marcin, les bras croisés.<br />
 <strong>Son :</strong> Marcin : « Ne craignez rien, cela lui passera.
 »<br />
 <strong>Dans le texte :</strong> « Frolix, au sol, se contorsionnait.
@@ -304,11 +303,10 @@ larmes sur le visage ; les camarades horrifiés.<br />
 <img src="plan-22.jpg" alt="Plan 22" />
 <figcaption aria-hidden="true">Plan 22</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen à deux.<br />
-<strong>Action :</strong> Vidock crie à s’en déchirer les cordes vocales
-(ver orange) ; Glandir, le ver noir avalé, reste immobile sans
-broncher.<br />
-<strong>Son :</strong> Vidock (hurlant)<br />
+<p><strong>Cadrage :</strong> Plan moyen, fond d’alambics.<br />
+<strong>Action :</strong> Vidock hurle, plié sur la table ; Glandir, son
+bocal à la main, ne bronche pas.<br />
+<strong>Son :</strong> (le cri de Vidock)<br />
 <strong>Dans le texte :</strong> « Vidock se lança. Il choisit le ver
 orange fruité »</p>
 <h2 id="plan-23-le-ver-vert">Plan 23 — Le ver vert</h2>
@@ -316,19 +314,20 @@ orange fruité »</p>
 <img src="plan-23.jpg" alt="Plan 23" />
 <figcaption aria-hidden="true">Plan 23</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan rapproché.<br />
-<strong>Action :</strong> Gyllyn avale le ver vert ; la douleur arrive
-quand il croit s’en être tiré et le plie en deux contre la table.<br />
-<strong>Son :</strong> (un cri étouffé)<br />
+<p><strong>Cadrage :</strong> Plan rapproché, de face, fond flou.<br />
+<strong>Action :</strong> Gyllyn plié en deux contre la table ; derrière
+lui, Perennus et les Morin.<br />
+<strong>Son :</strong> (un gémissement)<br />
 <strong>Dans le texte :</strong> « Gyllyn prit le verchoix vert. »</p>
 <h2 id="plan-24-le-sang">Plan 24 — Le sang</h2>
 <figure>
 <img src="plan-24.jpg" alt="Plan 24" />
 <figcaption aria-hidden="true">Plan 24</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen.<br />
-<strong>Action :</strong> Jean Morin recrache du sang sur la table ; un
-assistant alerte Marcin ; Jeanne crie.<br />
+<p><strong>Cadrage :</strong> Plan moyen, depuis l’autre côté de la
+table.<br />
+<strong>Action :</strong> Jean a craché du sang ; l’assistant appelle
+Marcin, Jeanne s’élance.<br />
 <strong>Son :</strong> Jeanne : « Non ! »<br />
 <strong>Dans le texte :</strong> « Ce fut ensuite le tour de Jean Morin.
 »</p>
@@ -337,10 +336,10 @@ assistant alerte Marcin ; Jeanne crie.<br />
 <img src="plan-25.jpg" alt="Plan 25" />
 <figcaption aria-hidden="true">Plan 25</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan rapproché, plongée.<br />
-<strong>Action :</strong> Marcin endort Jean, l’incise et retire le ver
-gigotant ; Gyllyn adossé au mur, Jeanne blanche.<br />
-<strong>Son :</strong> Marcin : « Regrettable. Mais il survivra. »<br />
+<p><strong>Cadrage :</strong> Légère plongée.<br />
+<strong>Action :</strong> Marcin opère Jean endormi ; Jeanne, les mains
+sur la bouche ; Gyllyn adossé au fond.<br />
+<strong>Son :</strong> (le cliquetis des instruments)<br />
 <strong>Dans le texte :</strong> « Marcin fut sur lui en un instant.
 »</p>
 <h2 id="plan-26-pas-question">Plan 26 — Pas question</h2>
@@ -348,11 +347,11 @@ gigotant ; Gyllyn adossé au mur, Jeanne blanche.<br />
 <img src="plan-26.jpg" alt="Plan 26" />
 <figcaption aria-hidden="true">Plan 26</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen.<br />
-<strong>Action :</strong> Jeanne refuse le ver et ramène son frère ;
-Ivana refuse aussi, coupant la parole à Igor.<br />
-<strong>Son :</strong> Jeanne : « Pas question que vous m’approchiez
-avec ça ! »<br />
+<p><strong>Cadrage :</strong> Par-dessus l’épaule de Perennus.<br />
+<strong>Action :</strong> Jeanne fait barrage devant son frère ; à
+droite, Ivana coupe la parole à Igor.<br />
+<strong>Son :</strong> Jeanne : « Vous avez failli tuer mon frère avec
+ce ver monstrueux ! »<br />
 <strong>Dans le texte :</strong> « Vous avez failli tuer mon frère avec
 ce ver monstrueux »</p>
 <h2 id="plan-27-le-sandwich">Plan 27 — Le sandwich</h2>
@@ -360,10 +359,10 @@ ce ver monstrueux »</p>
 <img src="plan-27.jpg" alt="Plan 27" />
 <figcaption aria-hidden="true">Plan 27</figcaption>
 </figure>
-<p><strong>Cadrage :</strong> Plan moyen, léger humour.<br />
-<strong>Action :</strong> Aldor avale le ver rouge d’un trait, puis
-prend une bouchée de sandwich ; Marcin s’indigne, Perennus
-l’arrête.<br />
+<p><strong>Cadrage :</strong> Plan à trois, les bocaux vides au premier
+plan.<br />
+<strong>Action :</strong> Aldor mord dans son sandwich ; Marcin le
+pointe du doigt ; Perennus calme le jeu.<br />
 <strong>Son :</strong> Marcin : « Que fait cet apprenti avec un sandwich
 dans mon laboratoire ? »<br />
 <strong>Dans le texte :</strong> « Moi, dit Aldor. »</p>
