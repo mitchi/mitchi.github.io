@@ -1,5 +1,9 @@
 body{max-width:980px;margin:2em auto;padding:0 1em;font-family:Georgia,serif;line-height:1.5;color:#222;background:#faf8f4}
 img{width:100%;border:1px solid #999;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 h2{margin-top:2.5em;border-bottom:1px solid #ccc}
+figure{margin:1em 0}
 figcaption{display:none}
 a{color:#7a1f1f}
+.retour{position:sticky;top:0;z-index:10;margin:0 -1em 1em;background:#faf8f4;border-bottom:1px solid #ccc}
+.retour a{display:inline-block;padding:.8em 1em;text-decoration:none}
+.retour a:hover{text-decoration:underline}
